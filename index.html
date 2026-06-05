@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости UV DTF наклеек Экам</title>
+    <h1 id="logo">Экам</h1>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Введите пароль для доступа к себестоимости</h3>
+            <input type="password" id="passwordInput" placeholder="Пароль">
+            <button id="submitPassword">Войти</button>
+            <p id="errorMessage" style="color: red; display: none;">Неверный пароль!</p>
+        </div>
+    </div>
+    <div class="container">
+        <header class="header">
+            <h1>Калькулятор стоимости печати UV DTF наклеек Экам</h1>
+            <div class="promo-section">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="bulk-discount" class="discount-checkbox">
+                    Вы закупаете у нас другую продукцию (например, СТАКАНЫ) — скидка 20%
+                </label>
+            </div>
+        </header>
+
+        <div class="calculator">
+            <div class="input-section">
+                <label>Ширина стикера, мм: <input type="number" id="sticker-width" min="10" step="1" placeholder="100"></label>
+                <label>Длина стикера, мм: <input type="number" id="sticker-height" min="10" step="1" placeholder="100"></label>
+                <label>Тираж, шт: <input type="number" id="sticker-quantity" min="1" step="1" placeholder="100"></label>
+                <label>Скидка, %: уточняйте у менеджера (см. раздел «Контакты»)<input type="number" id="discount-percent" min="0" max="100" step="1" placeholder="0"></label>
+                <button id="calculateButton">Рассчитать стоимость</button>
+            </div>
+
+            <!-- Результаты -->
+            <div class="result-section">
+                <h3>Результаты расчёта:</h3>
+                <p>Стоимость одной этикетки: <span id="costPerSticker">0</span> руб.</p>
+                <p>Стоимость тиража: <span id="totalCost">0</span> руб.</p>
+                <p>Необходимая длина рулона: <span id="rollLength">0</span> м</p>
+                <p>Оптимальное расположение: <span id="layoutDirection">---</span></p>
+                <div id="discountInfo" class="discount-section"></div>
+            </div>
+        </div>
+
+        <!-- Раздел контактов -->
+        <section class="contacts-section">
+            <h2 class="contacts-title">Контакты для заказа</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Основной номер</h3>
+                        <a href="tel:+79636068787" class="contact-link">+7 963 606-87-87</a>
+                    </div>
+                </div>
+        
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Дополнительный номер</h3>
+                        <a href="tel:+79235123142" class="contact-link">+7 923 512-31-42</a>
+                    </div>
+                </div>
+        
+                <div class="contact-card">
+                    <div class="contact-icon">📸</div>
+                    <div class="contact-details">
+                        <h3>Instagram</h3>
+                        <a href="https://www.instagram.com/ekam_fs" target="_blank" class="contact-link">@ekam_fs</a>
+                    </div>
+                </div>
+            </div>
+            <div class="cost-info">
+                <h3>Себестоимость продукции</h3>
+                <p>Себестоимость одной этикетки: <span id="costPerStickerSelf">0</span> руб.</p>
+                <p>Общая себестоимость тиража: <span id="totalCostSelf">0</span> руб.</p>
+            </div>
+            
+        </section>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
